@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- navigation -->
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <span class="dot"></span>
+      EMS
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="new-contact.html">New Contact</a>
+      <a href="view-contacts.html">View All Contacts</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">Employee Management System</div>
+    <h1>
+      Manage your<br/>
+      <em>team with ease.</em>
+    </h1>
+    <p>
+      A central hub to add, view, update, and organise your
+      organisation's employee contacts — all in one clean interface.
+    </p>
+    <div class="hero-actions">
+      <a href="new-contact.html" class="btn btn-primary">
+        ＋ Add Employee
+      </a>
+      <a href="view-contacts.html" class="btn btn-outline">
+        View All Contacts →
+      </a>
+    </div>
+  </section>
+
+  <!-- STAT CARDS -->
+  <section class="stats">
+    <div class="stat-card">
+      <div class="label">Total Employees</div>
+      <div class="value" id="totalCount">—</div>
+      <div class="sub">across all departments</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Departments</div>
+      <div class="value" id="deptCount">—</div>
+      <div class="sub">active teams</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Latest Addition</div>
+      <div class="value" style="font-size:1.15rem;padding-top:4px" id="latestName">—</div>
+      <div class="sub" id="latestDept"></div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Quick Action</div>
+      <div style="margin-top:10px">
+        <a href="new-contact.html" class="btn btn-primary btn-sm">＋ New Contact</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="main.js"></script>
+  <script>
+    // populate home stats
+    (function () {
+      const emps = getEmployees();
+      document.getElementById('totalCount').textContent = emps.length;
+      const depts = new Set(emps.map(e => e.dept));
+      document.getElementById('deptCount').textContent = depts.size;
+      if (emps.length) {
+        const last = emps[emps.length - 1];
+        document.getElementById('latestName').textContent = last.name;
+        document.getElementById('latestDept').textContent = last.dept;
+      }
+    })();
+  </script>
+</body>
+</html>

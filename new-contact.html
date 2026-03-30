@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Contact – EMS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <span class="dot"></span>
+      EMS
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="new-contact.html" class="active">New Contact</a>
+      <a href="view-contacts.html">View All Contacts</a>
+    </div>
+  </nav>
+
+  <!-- PAGE -->
+  <main class="page">
+    <div class="page-title">
+      <div class="eyebrow">Add Employee</div>
+      <h2>New Contact</h2>
+    </div>
+
+    <div class="form-card">
+      <div class="card-head">
+        <h2>Employee Details</h2>
+        <p>Fill in the information below to register a new employee.</p>
+      </div>
+
+      <form id="newContactForm" novalidate>
+        <div class="form-grid">
+
+          <div class="form-group full">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName"
+                   placeholder="e.g. Jane Wambui" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email"
+                   placeholder="jane@company.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone"
+                   placeholder="+254 700 000 000" required />
+          </div>
+
+          <div class="form-group">
+            <label for="department">Department</label>
+            <select id="department" name="department" required>
+              <option value="" disabled selected>Select department…</option>
+              <option>Engineering</option>
+              <option>Design</option>
+              <option>Marketing</option>
+              <option>HR</option>
+              <option>Finance</option>
+              <option>Operations</option>
+              <option>Sales</option>
+              <option>Legal</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="position">Position / Title</label>
+            <input type="text" id="position" name="position"
+                   placeholder="e.g. Software Engineer" required />
+          </div>
+
+        </div><!-- /form-grid -->
+
+        <div class="form-footer">
+          <button type="submit" class="btn btn-success">✓ Save Employee</button>
+          <button type="reset"  class="btn btn-ghost">Clear Form</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
